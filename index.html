@@ -34,7 +34,7 @@ const LABELS={Idle:'待機',Walking:'歩く',Running:'走る',RunFast:'ダッシ
 Idle_Turn_Left:'左ターン',Idle_Turn_Right:'右ターン',Squat_Stance:'しゃがむ',Sit_Cross_Legged_on_Floor:'あぐら座り',
 Sleep_Normally:'眠る',Big_Wave_Hello:'手を振る',Formal_Bow:'お辞儀',Stand_Clap_and_Sit_Down:'拍手',
 victory:'勝利',Victory_Fist_Pump:'ガッツポーズ',Cheer_with_Both_Hands:'応援',Confused_Scratch:'困る',
-Angry_Stomp:'怒る',Happy_jump_f:'喜ぶ',Long_Breathe_and_Look_Around:'見渡す'};
+Angry_Stomp:'怒る',Happy_jump_f:'喜ぶ',Long_Breathe_and_Look_Around:'見渡す',Idle_9:'待機',Walking_Woman:'歩く',Chair_Sit_Idle_F:'椅子に座る',Wave_One_Hand:'手を振る',Walk_Turn_Right_Female:'方向転換',Female_Bend_Over_Pick_Up_Inspect:'拾って調べる',Sit_to_Stand_Transition_F:'立ち上がる'};
 const stage=document.getElementById('stage'),loadingEl=document.getElementById('loading'),
 barfill=document.getElementById('barfill'),pct=document.getElementById('pct');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
@@ -68,7 +68,7 @@ function selectAnim(name){const a=actions[name];if(!a)return;
 function loadChar(id){if(id===currentChar)return;currentChar=id;
  for(const b of charWrap.children)b.classList.toggle('on',b.dataset.id===id);
  loadingEl.style.display='flex';barfill.style.width='0%';pct.textContent='0%';
- new GLTFLoader().load(`atom-${id}.glb?v=20261220-1`,gltf=>{
+ new GLTFLoader().load(`atom-${id}.glb?v=20261220-2`,gltf=>{
   if(model)scene.remove(model);
   model=gltf.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;}});
   scene.add(model);mixer=new THREE.AnimationMixer(model);actions={};current=null;
@@ -78,7 +78,7 @@ function loadChar(id){if(id===currentChar)return;currentChar=id;
    const b=document.createElement('button');b.textContent=LABELS[clip.name]||clip.name;b.dataset.anim=clip.name;
    b.addEventListener('click',()=>selectAnim(clip.name));animWrap.appendChild(b);}
   loadingEl.style.display='none';
-  selectAnim(actions['Idle']?'Idle':'Walking');
+  selectAnim(actions['Idle_9']?'Idle_9':(actions['Idle']?'Idle':'Walking'));
  },e=>{if(e.total){const p=Math.round(e.loaded/e.total*100);barfill.style.width=p+'%';pct.textContent=p+'%';}},
  err=>{pct.textContent='読み込みに失敗しました';console.error(err);});}
 loadChar('explorer');
