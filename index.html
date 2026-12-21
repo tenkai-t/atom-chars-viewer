@@ -29,7 +29,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const CHARS=[
  {id:'explorer',label:'探検家'},{id:'elder',label:'長老'},{id:'mechanic',label:'整備士'},
- {id:'pilot',label:'パイロット'},{id:'astrologer',label:'星詠み'},{id:'wave',label:'波の子'},{id:'captain',label:'船長'}];
+ {id:'pilot',label:'パイロット'},{id:'astrologer',label:'星詠み'},{id:'wave',label:'波の子'},{id:'captain',label:'船長'},{id:'researcher',label:'研究者'}];
 const LABELS={Idle:'待機',Walking:'歩く',Running:'走る',RunFast:'ダッシュ',Regular_Jump:'ジャンプ',Dive_Down_and_Land:'着地',
 Idle_Turn_Left:'左ターン',Idle_Turn_Right:'右ターン',Squat_Stance:'しゃがむ',Sit_Cross_Legged_on_Floor:'あぐら座り',
 Sleep_Normally:'眠る',Big_Wave_Hello:'手を振る',Formal_Bow:'お辞儀',Stand_Clap_and_Sit_Down:'拍手',
@@ -68,7 +68,7 @@ function selectAnim(name){const a=actions[name];if(!a)return;
 function loadChar(id){if(id===currentChar)return;currentChar=id;
  for(const b of charWrap.children)b.classList.toggle('on',b.dataset.id===id);
  loadingEl.style.display='flex';barfill.style.width='0%';pct.textContent='0%';
- new GLTFLoader().load(`atom-${id}.glb?v=20261220-2`,gltf=>{
+ new GLTFLoader().load(`atom-${id}.glb?v=20261221-1`,gltf=>{
   if(model)scene.remove(model);
   model=gltf.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;}});
   scene.add(model);mixer=new THREE.AnimationMixer(model);actions={};current=null;
